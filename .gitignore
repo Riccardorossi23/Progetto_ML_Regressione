@@ -1,0 +1,39 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+*~
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+kaggle.json
+secrets.*
+
+# Dataset: kept locally, not redistributed on GitHub
+data/train.csv
+data/data_description.txt
+
+# models/house_price_model.pkl is NOT ignored on purpose.
+# To keep the model out of GitHub, uncomment the next line:
+# models/*.pkl
