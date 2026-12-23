@@ -1,32 +1,32 @@
 # House Price Prediction
 
-## 1. Project Overview
+## 1. Panoramica del progetto
 
-This project uses Machine Learning to predict the sale price of houses from their characteristics, such as size, quality, year of construction and neighborhood.
+Questo progetto utilizza il Machine Learning per prevedere il prezzo di vendita delle case a partire dalle loro caratteristiche, come dimensioni, qualità, anno di costruzione e quartiere.
 
-It covers a complete regression workflow: data exploration, preprocessing, model training, evaluation, comparison, and saving the final model.
+Copre un workflow di regressione completo: esplorazione dei dati, preprocessing, training dei modelli, valutazione, confronto e salvataggio del modello finale.
 
-## 2. Objective
+## 2. Obiettivo
 
-This is a supervised **regression** problem: the value to predict is a continuous number, the price of a house.
+È un problema di **regressione** supervisionata: il valore da prevedere è un numero continuo, cioè il prezzo di una casa.
 
-Target variable: `SalePrice`
+Variabile target: `SalePrice`
 
 ## 3. Dataset
 
-The dataset, `train.csv`, describes houses in Ames.
+Il dataset, `train.csv`, descrive case situate ad Ames.
 
-- 1,460 rows and 81 columns
-- 80 input columns (37 numerical and 43 categorical) and 1 target, `SalePrice`
-- 19 input columns contain missing values
+- 1.460 righe e 81 colonne
+- 80 colonne di input (37 numeriche e 43 categoriche) e 1 target, `SalePrice`
+- 19 colonne di input contengono missing values
 
-The meaning of each feature is documented in `data_description.txt`.
+Il significato di ogni feature è descritto in `data_description.txt`.
 
-The dataset files are not included in this repository. To run the project, download them and place both in the `data/` folder.
+I file del dataset non sono inclusi in questo repository. Per eseguire il progetto, scaricali e inseriscili entrambi nella cartella `data/`.
 
 Dataset source: [Kaggle - House Prices: Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data)
 
-## 4. Technologies
+## 4. Tecnologie
 
 - Python
 - Pandas
@@ -36,94 +36,94 @@ Dataset source: [Kaggle - House Prices: Advanced Regression Techniques](https://
 - Joblib
 - Google Colab
 
-## 5. Project Workflow
+## 5. Workflow del progetto
 
 ```text
 Dataset
 → EDA
-→ Feature selection (X and y)
+→ Feature selection (X e y)
 → Missing values
-→ Numerical/Categorical features
+→ Feature numeriche/categoriche
 → Preprocessing
 → Train/Test Split
 → Linear Regression
 → Random Forest
-→ Evaluation
-→ Model Comparison
-→ Final Pipeline
-→ Model Saving
-→ Model Loading
+→ Valutazione
+→ Confronto dei modelli
+→ Pipeline finale
+→ Salvataggio del modello
+→ Caricamento del modello
 ```
 
-All columns except the target are used as input features. The data is split into 80% training and 20% test, with `random_state=0`.
+Tutte le colonne tranne il target vengono usate come feature di input. I dati sono divisi in 80% training e 20% test, con `random_state=0`.
 
 ## 6. Preprocessing
 
-- **Numerical features:** missing values are replaced with the median.
-- **Categorical features:** missing values are replaced with the most frequent value, then categories are converted to numbers with `OneHotEncoder`.
-- **`ColumnTransformer`** applies the right transformation to each group of columns.
-- **`Pipeline`** chains the steps so they always run in the same order.
+- **Feature numeriche:** i missing values vengono sostituiti con la mediana.
+- **Feature categoriche:** i missing values vengono sostituiti con il valore più frequente, poi le categorie vengono convertite in numeri con `OneHotEncoder`.
+- **`ColumnTransformer`** applica la trasformazione corretta a ogni gruppo di colonne.
+- **`Pipeline`** collega i passaggi, in modo che vengano eseguiti sempre nello stesso ordine.
 
-The preprocessing is fitted on the training set only, then applied to the test set.
+Il preprocessing viene adattato (`fit`) solo sul training set e poi applicato al test set.
 
-## 7. Models
+## 7. Modelli
 
 ### Baseline
 
-`DummyRegressor(strategy="mean")` always predicts the average price of the training set. It is a reference point: a useful model must perform better than this.
+`DummyRegressor(strategy="mean")` prevede sempre il prezzo medio del training set. È un punto di riferimento: un modello utile deve ottenere risultati migliori.
 
 ### Linear Regression
 
-The first regression model used in the project. It assumes a linear relationship between the features and the price.
+È il primo modello di regressione utilizzato nel progetto. Assume una relazione lineare tra le feature e il prezzo.
 
 ### Random Forest Regressor
 
-The second model, used to compare a more complex approach. It averages the predictions of 100 decision trees and can capture non-linear relationships.
+È il secondo modello, usato per confrontare un approccio più complesso. Calcola la media delle previsioni di 100 alberi decisionali e può cogliere relazioni non lineari.
 
-## 8. Evaluation Metrics
+## 8. Metriche di valutazione
 
-- **MAE** (Mean Absolute Error): the average absolute difference between actual and predicted prices. Lower is better.
-- **RMSE** (Root Mean Squared Error): similar to MAE, but it penalizes large errors more. Lower is better.
-- **R²**: the share of the variation in prices explained by the model. Higher is generally better.
+- **MAE** (Mean Absolute Error): la differenza media, in valore assoluto, tra prezzi reali e previsti. Valori più bassi sono migliori.
+- **RMSE** (Root Mean Squared Error): simile al MAE, ma penalizza di più gli errori grandi. Valori più bassi sono migliori.
+- **R²**: la quota di variazione dei prezzi spiegata dal modello. Valori più alti sono generalmente migliori.
 
-## 9. Results
+## 9. Risultati
 
-Results on the test set:
+Risultati sul test set:
 
-| Model | MAE | RMSE | R² |
+| Modello | MAE | RMSE | R² |
 |---|---:|---:|---:|
-| Baseline | 57,046.68 | 83,103.34 | -0.0000 |
-| Linear Regression | 20,732.12 | 45,279.42 | 0.7031 |
-| Random Forest | 17,666.20 | 34,096.99 | 0.8316 |
+| Baseline | 57.046,68 | 83.103,34 | -0,0000 |
+| Linear Regression | 20.732,12 | 45.279,42 | 0,7031 |
+| Random Forest | 17.666,20 | 34.096,99 | 0,8316 |
 
-## 10. Model Selection
+## 10. Scelta del modello
 
-The final pipeline uses the **Random Forest Regressor**.
+La pipeline finale utilizza il **Random Forest Regressor**.
 
-It was selected because it achieved the lowest MAE and RMSE and the highest R² on the test set, ahead of both the baseline and Linear Regression.
+È stato scelto perché ha ottenuto il MAE e l'RMSE più bassi e l'R² più alto sul test set, superando sia la baseline sia la Linear Regression.
 
-## 11. Final Pipeline
+## 11. Pipeline finale
 
-The final model combines **Preprocessing + Model** in a single Scikit-learn `Pipeline`. It takes the raw feature columns as input, so new data goes through the same preprocessing as the training data.
+Il modello finale combina **Preprocessing + Modello** in un'unica `Pipeline` di Scikit-learn. Riceve in input le colonne originali, quindi i nuovi dati seguono lo stesso preprocessing dei dati di training.
 
-## 12. Model Persistence
+## 12. Salvataggio e caricamento del modello
 
-The trained pipeline is saved with `joblib.dump()` and loaded again with `joblib.load()`, so it can make predictions without being retrained. The notebook also evaluates the reloaded model on the test set.
+La pipeline addestrata viene salvata con `joblib.dump()` e ricaricata con `joblib.load()`, così può fare previsioni senza ripetere il training. Il notebook valuta sul test set anche il modello ricaricato.
 
-## 13. Project Structure
+## 13. Struttura del progetto
 
 ```text
 house-price-prediction/
 │
 ├── data/
-│   ├── train.csv               (not included)
-│   └── data_description.txt    (not included)
+│   ├── train.csv               (non incluso)
+│   └── data_description.txt    (non incluso)
 │
 ├── notebooks/
 │   └── house_price_prediction.ipynb
 │
 ├── models/
-│   └── house_price_model.pkl   (generated by src/train.py)
+│   └── house_price_model.pkl   (generato da src/train.py)
 │
 ├── src/
 │   └── train.py
@@ -133,34 +133,35 @@ house-price-prediction/
 └── .gitignore
 ```
 
-## 14. How to Run
+## 14. Come eseguire il progetto
 
-Install the dependencies:
+Installa le dipendenze:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Place the dataset files in `data/` (see section 3), then train the final pipeline from the project folder:
+Inserisci i file del dataset in `data/` (vedi sezione 3), poi addestra la pipeline finale dalla cartella del progetto:
 
 ```bash
 python src/train.py
 ```
 
-The script prints the test metrics and saves the model to `models/house_price_model.pkl`.
+Lo script mostra le metriche sul test set e salva il modello in `models/house_price_model.pkl`.
 
-To follow the full analysis, open `notebooks/house_price_prediction.ipynb` in Google Colab, upload `data/train.csv` to the session files, and run all the cells.
+Per seguire l'analisi completa, [apri il notebook in Google Colab](https://colab.research.google.com/drive/1-7O2PjjEiEJFkQCEOr_PkIaZNfzij552?usp=sharing), carica `train.csv` nei file della sessione ed esegui tutte le celle. Lo stesso notebook è disponibile in `notebooks/house_price_prediction.ipynb`.
 
-## 15. Future Improvements
+## 15. Sviluppi futuri
 
-These are possible next steps and are not implemented yet:
+Questi sono possibili miglioramenti, non ancora implementati:
 
 - Hyperparameter tuning
 - Cross-validation
 - Feature engineering
-- Comparison with other models
+- Confronto con altri modelli
 - Deployment
 
-## 16. Author
+## 16. Autore
 
-- Name: `Rossi Riccardo`
+- Nome: `Rossi Riccardo`
+- GitHub: [Riccardorossi23](https://github.com/Riccardorossi23)
